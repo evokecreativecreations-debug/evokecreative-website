@@ -42,4 +42,12 @@
 # Legacy blog feed.
 /feed /feed.xml 301!
 
+# Legacy WordPress URLs.
+/portfolio /work 301!
+/portfolio/ /work 301!
+/place-an-order /contact 301!
+/place-an-order/ /contact 301!
+/web-faqs /pricing 301!
+/web-faqs/ /pricing 301!
+
 /blog-startup-logo-vs-brand-identity.html /blog-startup-logo-vs-brand-identity 301!

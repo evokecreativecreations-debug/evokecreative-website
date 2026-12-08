@@ -95,3 +95,18 @@ html[data-theme=dark] .skip-link{background:var(--brand);color:#10251b}
 @media(max-width:360px){.s-hero h1{font-size:clamp(34px,10.4vw,37.4px)}}
 
 .s-mega-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px}.s-mega-bottom .s-mega-actions a{gap:10px;white-space:nowrap}
+
+/* Structured comparison tables and summary boxes for GEO & quick scanning. */
+.s-takeaways{padding:22px 24px;margin:24px 0 32px;background:var(--mint);border:1px solid var(--mist);border-radius:12px;color:var(--ink)}
+.s-takeaways-label{display:block;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mid);margin-bottom:10px}
+.s-takeaways ul{padding-left:20px;margin:0}
+.s-takeaways li{font-size:14px;line-height:1.75;margin-bottom:6px;color:var(--ink)}
+.s-takeaways li:last-child{margin-bottom:0}
+.s-table-wrap{width:100%;overflow-x:auto;margin:24px 0 32px;border:1px solid var(--mist);border-radius:12px;background:var(--paper)}
+.s-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.65;color:var(--ink)}
+.s-table caption{padding:16px 18px 8px;text-align:left;font-weight:600;font-size:15px;color:var(--ink)}
+.s-table th,.s-table td{padding:14px 18px;border-top:1px solid var(--mist);vertical-align:top}
+.s-table thead th{border-top:0;background:var(--mint);font-family:'Space Mono',monospace;font-size:11px;font-weight:400;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.s-table tbody th{font-weight:600;color:var(--ink)}
+.s-table tbody td{color:var(--mid)}
+@media(max-width:640px){.s-takeaways{padding:18px}.s-table{font-size:13px}.s-table th,.s-table td{padding:12px 14px}}
