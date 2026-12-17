@@ -91,3 +91,11 @@ form.addEventListener('submit',async event=>{
  }finally{form.setAttribute('aria-busy','false');submitButton.disabled=false;submitButton.innerHTML=submitLabel;}
 });
 document.querySelector('#year').textContent=String(new Date().getFullYear());
+
+// Scroll reveal: skipped for reduced-motion or old browsers, so content is never hidden without JS.
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const targets=document.querySelectorAll('.section-heading,.feature-card,.workflow-steps,.workflow-detail,.business-copy,.business-visual,.faq-list details,.cta-section>div:not(.cta-decoration)');
+ document.documentElement.classList.add('js-motion');
+ const seen=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-in');seen.unobserve(entry.target);}}),{rootMargin:'0px 0px -8% 0px'});
+ targets.forEach(el=>{const sibs=[...el.parentElement.children].filter(c=>c.matches('.feature-card,.faq-list details'));const i=sibs.indexOf(el);if(i>0)el.style.setProperty('--d',`${Math.min(i,4)*70}ms`);el.classList.add('reveal');seen.observe(el);});
+}
