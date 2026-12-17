@@ -68,6 +68,7 @@ The earlier final commit is a historical checkpoint. New service pages and searc
 ## EvokeFlow landing page — 2026-12-17
 
 - [x] `/evokeflow` page built on branch `evokeflow-landing`; demo form sends email and a CRM copy.
-- [ ] Owner review of the page and copy.
-- [ ] Owner approval: merge to `main` (auto-deploys), then one real demo request to confirm Gmail and CRM.
+- [x] Owner reviewed the page; light animations added on request.
+- [x] Merged to `main` (49219da) with owner approval; live at https://evokecreativecreations.com/evokeflow. A TEST demo request via the function reached CRM Inquiries and was deleted.
+- [ ] Optional: one real demo request from a browser to confirm the Gmail copy too.
 - [ ] Optional: link to `/evokeflow` from the main site (footer or Shop/Services) — owner decision.
