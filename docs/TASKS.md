@@ -71,4 +71,4 @@ The earlier final commit is a historical checkpoint. New service pages and searc
 - [x] Owner reviewed the page; light animations added on request.
 - [x] Merged to `main` (49219da) with owner approval; live at https://evokecreativecreations.com/evokeflow. A TEST demo request via the function reached CRM Inquiries and was deleted.
 - [ ] Optional: one real demo request from a browser to confirm the Gmail copy too.
-- [ ] Optional: link to `/evokeflow` from the main site (footer or Shop/Services) — owner decision.
+- [x] Footer link to `/evokeflow` on all pages and the HTML sitemap (owner approved).

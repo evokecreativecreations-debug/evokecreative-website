@@ -182,3 +182,7 @@ Validation: all 40 FAQ controls passed; all 18 pages passed responsive checks at
 - Validation: local preview desktop and 375px mobile (no horizontal overflow, all images and fonts load); form success and failure paths tested with sending stubbed (no real email sent). Not deployed.
 - Light motion added to `/evokeflow` (+1.8 KB CSS, ~0.7 KB JS, no libraries): hero text and product preview ease in on load; sections, feature cards and FAQs fade up once as they scroll into view (IntersectionObserver, staggered); status dot pulse; small dots travel along the Inquiry → Delivery → Payment line; CTA cards float gently; feature cards lift and button arrows nudge on hover. Only opacity/transform are animated. Reduced-motion users get no animation (existing CSS rule plus a JS gate), and content is never hidden if JavaScript is unavailable. Verified locally: all 18 reveal targets end fully visible.
 - Live 2026-12-17: merged to `main` (49219da) and auto-deployed. `/evokeflow`, `/evokeflow/`, CSS, JS, logo, fonts and share image return 200; sitemap lists `/evokeflow`. A TEST demo request through the function appeared in CRM Inquiries (source Website, service "EvokeFlow CRM demo") and was deleted.
+
+## 2026-12-17 — Footer link to EvokeFlow
+
+- Added "EvokeFlow CRM" (`/evokeflow`) to the footer Explore list on all 25 pages, between Pricing and Start a project, and to the HTML sitemap page. Main navigation unchanged. Owner approved.
