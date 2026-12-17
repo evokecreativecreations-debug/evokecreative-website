@@ -172,3 +172,11 @@ Validation: all 40 FAQ controls passed; all 18 pages passed responsive checks at
 - Needs on this site's Netlify project before it works: secret environment variable `INQUIRY_API_SECRET` (same value as the CRM's). Optional `CRM_INQUIRY_URL`. Without the secret the function answers 503 and the form still emails.
 - Validation: 15 local function checks passed against a mock CRM (origin, method, JSON, honeypot, validation, payload shape, CRM rejection and outage). `contact.js` syntax check passed. Live CRM endpoint confirmed to reject requests without the secret (401). No deployment performed.
 - Live 2026-12-17: deployed from `main` (da96d4f). Function answers 405 to GET and 403 to foreign origins; a TEST enquiry posted with the site origin returned 200 and appeared in CRM Inquiries as source Website with `Service: Logo Design`, then was deleted.
+
+## 2026-12-17 — EvokeFlow CRM landing page at /evokeflow (branch `evokeflow-landing`)
+
+- Added `evokeflow/` (index.html, styles.css, app.js, assets) from the CRM repo's existing landing page (`agency-crm/marketing/evokeflow/dist`). Self-contained EvokeFlow branding; assets use absolute `/evokeflow/...` paths so `/evokeflow` and `/evokeflow/` both work.
+- Demo form now sends: Web3Forms email (subject "EvokeFlow demo request", same access key as the contact form) plus a fire-and-forget copy to `/.netlify/functions/crm-inquiry` (service "EvokeFlow CRM demo"). Honeypot added. Success shows a thank-you state; failure shows the email fallback. The old prepare-an-email/copy flow was removed.
+- Copy updated to match what is now true: website-form connection works, demo requests are delivered and saved in the CRM, Home Screen use; info dialog and footer link to `/privacy`. Canonical and Open Graph URLs set to `https://evokecreativecreations.com/evokeflow`.
+- `sitemap.xml`: added `/evokeflow`. Main site navigation unchanged.
+- Validation: local preview desktop and 375px mobile (no horizontal overflow, all images and fonts load); form success and failure paths tested with sending stubbed (no real email sent). Not deployed.

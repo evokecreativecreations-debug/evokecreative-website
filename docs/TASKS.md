@@ -63,3 +63,11 @@ The earlier final commit is a historical checkpoint. New service pages and searc
 - [x] Merged `crm-inquiry-bridge` into `main` (da96d4f) with owner approval; Netlify auto-deployed.
 - [x] Live test through the function reached CRM Inquiries with source Website and the service prefix; test entry deleted.
 - [ ] Optional: one real form submission from a browser to confirm both the Gmail copy and the CRM copy together.
+
+
+## EvokeFlow landing page — 2026-12-17
+
+- [x] `/evokeflow` page built on branch `evokeflow-landing`; demo form sends email and a CRM copy.
+- [ ] Owner review of the page and copy.
+- [ ] Owner approval: merge to `main` (auto-deploys), then one real demo request to confirm Gmail and CRM.
+- [ ] Optional: link to `/evokeflow` from the main site (footer or Shop/Services) — owner decision.
