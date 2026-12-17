@@ -59,6 +59,7 @@ The earlier final commit is a historical checkpoint. New service pages and searc
 
 - [x] Server-side Netlify Function forwards contact-form enquiries to the EvokeFlow CRM; Web3Forms email unchanged.
 - [x] Privacy policy lists Supabase for stored enquiries.
-- [ ] Owner: add secret `INQUIRY_API_SECRET` to this site's Netlify environment variables (Functions scope).
-- [ ] Owner approval: merge branch `crm-inquiry-bridge` and deploy.
-- [ ] After deploy: one real test enquiry, confirm it arrives in Gmail and in CRM Inquiries (source Website), then delete the test inquiry.
+- [x] Owner added secret `INQUIRY_API_SECRET` (new key, also set on the CRM) — 2026-12-17.
+- [x] Merged `crm-inquiry-bridge` into `main` (da96d4f) with owner approval; Netlify auto-deployed.
+- [x] Live test through the function reached CRM Inquiries with source Website and the service prefix; test entry deleted.
+- [ ] Optional: one real form submission from a browser to confirm both the Gmail copy and the CRM copy together.
