@@ -53,3 +53,12 @@ The earlier final commit is a historical checkpoint. New service pages and searc
 - [x] Improve CTA contrast, contact semantics and reduced-motion script behavior.
 - [x] Externalize and optimize case-study gallery images.
 - [ ] Verify contact-message delivery and deployed hosting/headers before production sign-off.
+
+
+## CRM enquiry copy — 2026-12-17
+
+- [x] Server-side Netlify Function forwards contact-form enquiries to the EvokeFlow CRM; Web3Forms email unchanged.
+- [x] Privacy policy lists Supabase for stored enquiries.
+- [ ] Owner: add secret `INQUIRY_API_SECRET` to this site's Netlify environment variables (Functions scope).
+- [ ] Owner approval: merge branch `crm-inquiry-bridge` and deploy.
+- [ ] After deploy: one real test enquiry, confirm it arrives in Gmail and in CRM Inquiries (source Website), then delete the test inquiry.

@@ -32,6 +32,22 @@
         if (projectType?.value === 'Evoke Playful UI Full Pack') {
           formData.set('subject', 'Evoke Playful UI full pack enquiry');
         }
+        // Also copy the enquiry into the private CRM (server-side function holds the secret).
+        // Fire-and-forget: it never changes what the visitor sees or blocks the email.
+        try {
+          fetch('/.netlify/functions/crm-inquiry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: formData.get('name'),
+              email: formData.get('email'),
+              project_type: formData.get('project_type'),
+              message: formData.get('message'),
+              botcheck: formData.get('botcheck')
+            }),
+            keepalive: true
+          }).catch(() => { /* The emailed copy is the fallback. */ });
+        } catch { /* The emailed copy is the fallback. */ }
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },

@@ -163,3 +163,11 @@ Validation: all 40 FAQ controls passed; all 18 pages passed responsive checks at
 ## 2026-10-18 — Netlify preview routing fix
 - Removed trailing-slash-only redirects after the protected Netlify preview exposed redirect loops. Netlify normalizes trailing slashes before matching rules; canonical tags retain the preferred URLs.
 - Retained legacy .html redirects and the Services hub rewrite. Preview must pass before production merge.
+
+## 2026-12-17 — Contact form copies enquiries into the EvokeFlow CRM
+
+- New `netlify/functions/crm-inquiry.mjs`: receives the contact form fields from this site, checks the Origin (evokecreativecreations.com, www, or `netlify dev`), honours the existing `botcheck` honeypot, validates name/email/message with length limits, and forwards to the CRM's `/api/inquiries` with the shared secret. The service is prefixed to the message (`Service: Logo Design`). Logs status codes only, never visitor details or the secret.
+- `assets/js/contact.js`: sends that copy fire-and-forget at the same time as Web3Forms. What the visitor sees and the emailed copy are unchanged; if the CRM copy fails, email still works. Cache version bumped in `contact.html`.
+- `privacy.html`: Supabase added as a provider (stores a copy of enquiries in the private CRM); Netlify line notes it also hosts the CRM; date updated to 17 December 2026.
+- Needs on this site's Netlify project before it works: secret environment variable `INQUIRY_API_SECRET` (same value as the CRM's). Optional `CRM_INQUIRY_URL`. Without the secret the function answers 503 and the form still emails.
+- Validation: 15 local function checks passed against a mock CRM (origin, method, JSON, honeypot, validation, payload shape, CRM rejection and outage). `contact.js` syntax check passed. Live CRM endpoint confirmed to reject requests without the secret (401). No deployment performed.
